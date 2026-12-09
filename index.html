@@ -7,6 +7,8 @@
 <meta name="description" content="南勢國中 115 學年度寒假自主學習作業說明：四個步驟、計畫表、探究紀錄、成果發表與反思提問單。">
 <!-- 要讓照片交給老師：把 Google 表單連結填在下面的 content（Google 協作平台嵌入時會用到） -->
 <meta name="form-url" content="">
+<!-- 雲端版（Google Apps Script Web App）網址：填在下面的 content，照片佐證頁會出現連結 -->
+<meta name="cloud-url" content="">
 <style>
 :root{
   --navy:#1F3864; --navy-2:#2E5C8A; --accent:#C55A11; --accent-soft:#E8A87C;
@@ -190,6 +192,7 @@ table.worksheet td:empty::after{min-height:2.1em}
 .upload .dz-note a,.dz-title label{cursor:pointer}
 .gal-count{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--navy)}
 .gal-student{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.gal-cloud{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
 .gal-msg{margin:8px 0 0;font-size:13.5px;color:#2F6B4A;min-height:1.2em}
 .gal-msg.warn{color:var(--accent)}
 .cards{list-style:none;margin:16px 0 8px;padding:0;
@@ -312,7 +315,7 @@ table.worksheet td:empty::after{min-height:2.1em}
   .card .cap{border-bottom:0;padding:0;font-size:9pt;color:#33415A}
   .card-meta{margin-top:4px;gap:6px}
   .card-meta input.dt,.card-meta select{border:0;background:transparent;padding:0;font-size:8.5pt}
-  .gal-count,.gal-student,.gal-msg{font-size:8.5pt;margin:2mm 0}
+  .gal-count,.gal-student,.gal-cloud,.gal-msg{font-size:8.5pt;margin:2mm 0}
   a{color:inherit;text-decoration:none}
 }
 
@@ -511,6 +514,7 @@ table.worksheet td:empty::after{min-height:2.1em}
 <p class="gal-msg" id="galMsg" role="status"></p>
 <ul class="cards" id="photoCards"></ul>
 <p class="gal-form" id="galForm">上傳不等於交給老師。</p>
+<p class="gal-cloud" id="galCloud"></p>
 <div class="gallery-actions">
   <button class="btn primary" type="button" id="exportBtn">下載含照片的檔案（單頁 HTML）</button>
   <button class="btn" type="button" id="printBtn3">列印含照片</button>
@@ -1018,6 +1022,18 @@ table.worksheet td:empty::after{min-height:2.1em}
     } else {
       formLine.textContent = "這一頁的照片只存在你自己的裝置。要交給老師請用「下載含照片的檔案」，" +
         "或請老師在本頁加入線上提交表單連結。";
+    }
+  }
+
+  var cloudMeta = document.querySelector("meta[name=\"cloud-url\"]");
+  var cloudUrl = cloudMeta && cloudMeta.content ? cloudMeta.content.trim() : "";
+  var cloudLine = document.getElementById("galCloud");
+  if (cloudLine) {
+    if (cloudUrl) {
+      cloudLine.innerHTML = "要換裝置繼續寫：用你的學校 Google 帳號開 <a class=\"tlink\" href=\"" +
+        esc(cloudUrl) + "\" target=\"_blank\" rel=\"noopener\">雲端版</a>，照片與紀錄會存入你自己的 Google Drive。";
+    } else {
+      cloudLine.textContent = "這一頁的照片只存在這台裝置的瀏覽器。要換裝置繼續寫，請用老師提供的雲端版連結。";
     }
   }
 
